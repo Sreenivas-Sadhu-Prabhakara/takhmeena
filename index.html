@@ -189,7 +189,10 @@
   <script>window._flutter=window._flutter||{};_flutter.buildConfig = {"engineRevision":"c416acfeb8126e097f758c664aaa3da929e27da0","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}],"useLocalCanvasKit":true};</script>
   <script>
     window.addEventListener("load", function () {
-      _flutter.loader.load({ config: { hostElement: document.getElementById("flutter-app") } });
+      // Both base URLs point at copies beside this page; unset, the engine fetches
+      // CanvasKit and its fallback fonts (Roboto included) from gstatic.com.
+      _flutter.loader.load({ config: { hostElement: document.getElementById("flutter-app"),
+        canvasKitBaseUrl: "canvaskit/", fontFallbackBaseUrl: "fonts/" } });
     });
   </script>
 </body>
